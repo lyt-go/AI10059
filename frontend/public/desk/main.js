@@ -11,7 +11,7 @@ function select(item) {
   $("label").value = item.reviewed || item.suggested || "";
 }
 async function refresh() {
-  const data = await api("/api/triage/recent");
+  const data = await api("/api/intent/recent");
   if (!$("label").options.length)
     $("label").replaceChildren(
       new Option("请选择主题", ""),
@@ -34,14 +34,14 @@ async function refresh() {
   );
 }
 action($("form"), "submit", async () => {
-  const item = await api("/api/triage/predict", { text: $("message").value });
+  const item = await api("/api/intent/predict", { text: $("message").value });
   await refresh();
   select(item);
   notify("预测已保存");
 });
 action($("review"), "submit", async () => {
   if (!$("label").value) throw new Error("请选择确认的主题");
-  await api(`/api/triage/${selected}/review`, { label: $("label").value });
+  await api(`/api/intent/${selected}/review`, { label: $("label").value });
   await refresh();
   notify("复核已保存，后续判断将使用该样本");
 });
